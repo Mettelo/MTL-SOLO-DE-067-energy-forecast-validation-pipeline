@@ -1,0 +1,6 @@
+test_id,test_name,procedure,expected,actual,status,evidence_path,remediation_retest
+"T1","Time/definition","Inspect metadata and five interval keys against source.","Same ND definition, time basis and horizon; unverifiable mapping blocked.","","NOT RUN","",""
+"T2","Completeness","Reconcile expected calendar to both files, matched/unmatched.","Every expected interval accounted for; no duplicate facts.","","NOT RUN","",""
+"T3","Vintage/fixture","Inject labelled duplicate and invalid period fixture; audit chosen vintage.","Explicit reject/deterministic selection; no hindsight leakage.","","NOT RUN","",""
+"T4","Error check","Calculate five errors and MAE/bias independently.","Agreement at declared precision.","","NOT RUN","",""
+"T5","Rerun","Re-run from same raw bytes.","Identical matched keys and metrics; no uncontrolled duplicate.","","NOT RUN","",""
