@@ -2,10 +2,10 @@
 
 | Requirement | Deliverable | Gate | Test/evidence |
 |---|---|---|---|
-| R1 — Freeze the scope, source versions, data grain, definitions and eligibility rules; Freeze input versions and month with complete published horizon. Verify national demand measures are comparable, not total system demand. Inspect local/UTC and settlement-period numbering; avoid DST transition month. | D1 | AC1 | T1 plus artefact |
-| R2 — Stage forecast and actual files, normalize into unique settlement_date/period keys, record rejected values, duplicates and forecast vintage. Use deterministic rule retaining intended day-ahead issue, not hindsight; if archive lacks issue timestamp document publisher guarantee or block unverifiable claim. | D2 | AC2 | T2 plus artefact |
-| R3 — Build explicit calendar spine (48 half-hour periods per day for verified non-DST month) and join both sides; show missing/ineligible values, no zero-filling. Preserve raw forecast and outturn rows and lineage. | D2 | AC2 | T3 plus artefact |
-| R4 — Calculate signed error forecast minus actual, absolute error, MAE and bias in MW for matched rows; output daily summary and quality ledger. Reconcile counts independently and test replay/duplicate fixture. | D3 | AC3 | T4 plus artefact |
+| R1 — Freeze the scope, source versions, data grain, definitions and eligibility rules; Freeze September 2026 input versions and confirm comparable ND definition and UK clock time. Read official forecast point definitions and actual settlement-period rules. | D1 | AC1 | T1 plus artefact |
+| R2 — Stage source files and filter DAYSAHEAD=1, four defined F_Point categories and valid pre-target forecast timestamps; choose latest eligible issue per date/point, isolate conflicting duplicates and unverifiable time records. Actual rows must be indicator A where present; validate period 1–48 and ND. | D2 | AC2 | T2 plus artefact |
+| R3 — Aggregate actual ND to matching forecast-point windows: OM min SP1–15; DM max SP16–26; Dm min SP27–33; EM max SP34–48 (half-hour ending, 24:00 belongs to same settlement date). Require complete windows. Build date × four points spine (120), join forecast and outturn on date/point, keep missing/ineligible records visible. | D2 | AC2 | T3 plus artefact |
+| R4 — Calculate forecast minus actual extrema, absolute error, MAE and bias (MW) for valid matched points. Output date and point summaries and quality ledger; reconcile counts and test forecast duplicate, incomplete window and replay. | D3 | AC3 | T4 plus artefact |
 | R5 — Document run/recovery and decision; no new forecast model or live grid operation. | D5 | AC5 | T5 plus artefact |
 
 D4 includes all tests, D6 evidence index. Record deviations and impacted metrics before final submission.
